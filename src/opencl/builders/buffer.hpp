@@ -10,16 +10,22 @@
 #include "../buffer.hpp"
 #include "memory_object.hpp"
 
-// TODO: Add missing support for
-// CL_MEM_IMMUTABLE_EXT               if cl_ext_immutable_memory_objects
-// CL_MEM_DEVICE_HANDLE_LIST_KHR      if cl_khr_external_memory,
-// CL_MEM_DEVICE_PRIVATE_ADDRESS_EXT  if cl_ext_buffer_device_address
-
 namespace opencl {
 
 namespace builders {
 
-// TODO: Add support for properties and clCreateBufferWithProperties
+/**
+ * @brief A builder-pattern class yielding @ref opencl::buffer_t objects.
+ *
+ * @ingroup builders
+ *
+ * @todo Add suport for the following:
+ *
+ *   1. properties and clCreateBufferWithProperties
+ *   2. CL_MEM_IMMUTABLE_EXT               if cl_ext_immutable_memory_objects
+ *   3. CL_MEM_DEVICE_HANDLE_LIST_KHR      if cl_khr_external_memory,
+ *   4. CL_MEM_DEVICE_PRIVATE_ADDRESS_EXT  if cl_ext_buffer_device_address
+ */
 class buffer_t : public detail::memory_object_t<buffer_t> {
 public:
     using parent_type = memory_object_t<buffer_t>;
