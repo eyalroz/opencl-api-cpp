@@ -1,11 +1,11 @@
-
+/**
+* @file
+ *
+ * @brief Implementation of {@ref opencl::builders::detail::memory_object_t}, a common
+ * base class for other builder classes.                                                                                                                                     , in other files.
+ */
 #ifndef OPENCL_WRAPPERS_BUILDERS_MEMORY_OBJECT_HPP_
 #define OPENCL_WRAPPERS_BUILDERS_MEMORY_OBJECT_HPP_
-
-// TODO: Add missing support for
-// CL_MEM_IMMUTABLE_EXT               if cl_ext_immutable_memory_objects
-// CL_MEM_DEVICE_HANDLE_LIST_KHR      if cl_khr_external_memory,
-// CL_MEM_DEVICE_PRIVATE_ADDRESS_EXT  if cl_ext_buffer_device_address
 
 #include "../types.hpp"
 #include "../memory_object.hpp"

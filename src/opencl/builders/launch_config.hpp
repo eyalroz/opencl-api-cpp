@@ -1,3 +1,10 @@
+/**
+* @file
+ *
+ * @brief Implementation of {@ref opencl::builders::launch_config}, a builder-pattern class
+ * for easier construction of kernel launch configurations (
+ * {@ref opencl::kernel::launch_confugration_t} objects)
+ */
 #ifndef OPENCL_WRAPPERS_BUILDERS_LAUNCH_CONFIG_HPP_
 #define OPENCL_WRAPPERS_BUILDERS_LAUNCH_CONFIG_HPP_
 

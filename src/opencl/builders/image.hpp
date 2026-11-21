@@ -1,4 +1,9 @@
-
+/**
+* @file
+ *
+ * @brief Implementation of {@ref opencl::builders::image_t}, a builder-pattern class
+ * for easier construction of {@ref opencl::image_t} instances.
+ */
 #ifndef OPENCL_WRAPPERS_BUILDERS_IMAGE_HPP_
 #define OPENCL_WRAPPERS_BUILDERS_IMAGE_HPP_
 
