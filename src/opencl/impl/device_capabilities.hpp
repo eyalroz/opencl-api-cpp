@@ -309,7 +309,7 @@ dynarray<std::string> capabilities_t::spirv_extensions() const
     return info::get_tokenized_string<CL_DEVICE_SPIRV_EXTENSIONS>(device_handle_, ' ');
 }
 
-dynarray<spirv::capability_t> capabilities_t::spirv_capabilities() const
+dynarray<spir::capability_t> capabilities_t::spirv_capabilities() const
 {
     return info::get_array<CL_DEVICE_SPIRV_CAPABILITIES>(device_handle_);
 }

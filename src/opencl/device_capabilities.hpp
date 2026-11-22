@@ -88,7 +88,7 @@ public:
 #ifdef CL_VERSION_3_1
     dynarray<std::string_view> spirv_extended_instruction_sets() const;
     dynarray<name_and_version_t> spirv_extensions() const;
-    dynarray<spirv::capability_t> spirv_capabilities() const;
+    dynarray<spir::capability_t> spirv_capabilities() const;
 #endif // CL_VERSION_3_0
 
     /// Returns the number of parts, which a partition of the device by the
