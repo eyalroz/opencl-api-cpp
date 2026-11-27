@@ -160,10 +160,10 @@ namespace detail {
 inline program_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,
-    handle_t            program_handle,
+    handle_t            handle,
     bool                owning) noexcept
 {
-    return { platform_handle, context_handle, program_handle, owning };
+    return { platform_handle, context_handle, handle, owning };
 }
 
 inline program_t from_handle(handle_t handle, bool owning)

@@ -33,7 +33,7 @@ Program upcast(program_t const& program) = delete; // but there are specializati
 program_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,
-    program::handle_t   program_handle,
+    program::handle_t   handle,
     bool                owning) noexcept;
 
 program_t from_handle(handle_t handle, bool owning = false);
