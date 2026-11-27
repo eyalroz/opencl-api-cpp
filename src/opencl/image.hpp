@@ -123,6 +123,24 @@ struct spec_t {
     optional<dimension_t> slice_pitch() const noexcept { return layout.slice_pitch(); }
 };
 
+/**
+ * Wrap the constituent fields of a @ref image_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle The OpenCL platform on which the context and the buffer exist
+ * @param[in] context_handle  The OpenCL context in which the buffer was created
+ * @param[in] handle          a valid handle of an OpenCL image object (not any other memory
+ *                            object)
+ * @param[in] spec            specification of the structure and kind of the image: dimensionality,
+ *                            geometry, channels etc; see @ref image::spec_t for details.
+ * @param[in] owning          if true, the created object will own @p handle, and will
+ *                            have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will be a non-owning reference
+ *                            for more convenient use than the raw handle, but which does
+ *                            nothing on destruction; and it will assume the handle remains
+ *                            valid throughout its lifetime.
+ */
 image_t wrap(
     platform::handle_t platform_handle,
     context::handle_t  context_handle,

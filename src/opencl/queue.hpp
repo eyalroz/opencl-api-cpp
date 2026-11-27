@@ -21,6 +21,23 @@ context::handle_t get_context_handle(handle_t handle);
 
 } // namespace detail
 
+/**
+ * Wrap the constituent fields of a @ref queue_t object, with an actual
+ * command queue object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle  of the platform containing the queue and its device
+ * @param[in] context_handle   of the context containing the queue and its device
+ * @param[in] device_handle    of the device with which the queue is associated
+ * @param[in] handle           of the command queue
+ * @param[in] owning           if true, the created object will own @p handle, and will
+ *                             have the OpenCL driver release the it on destruction;
+ *                             if false, the created object will be a non-owning reference
+ *                             for more convenient use than the raw handle, but which does
+ *                             nothing on destruction; and it will assume the handle remains
+ *                             valid throughout its lifetime.
+ */
 queue_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,

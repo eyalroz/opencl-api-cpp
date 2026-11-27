@@ -13,7 +13,22 @@
 namespace opencl {
 
 namespace pipe {
-
+/**
+ * Wrap the constituent fields of a @ref pipe_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle  handle of the OpenCL platform of the pipe's context
+ * @param[in] context_handle   handle of the context in which the pipe is defined,
+ *                             containing the devices on which the pipe can be used.
+ * @param[in] handle           handle of the pipe itself, as a memory object
+ * @param[in] owning           if true, the created object will own @p handle, and will
+ *                             have the OpenCL driver release the it on destruction;
+ *                             if false, the created object will be a non-owning reference
+ *                             for more convenient use than the raw handle, but which does
+ *                             nothing on destruction; and it will assume the handle remains
+ *                             valid throughout its lifetime.
+ */
 pipe_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,

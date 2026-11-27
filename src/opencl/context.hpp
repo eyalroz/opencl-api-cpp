@@ -21,6 +21,23 @@ dynarray<device::handle_t> get_device_handles(handle_t handle);
 
 } // namespace detail
 
+/**
+ * Wrap the constituent fields of a @ref context_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle The OpenCL platform on which the context exists (and whose
+ *                            devices it includes)
+ * @param[in] device_handles  ... for the devices this context comprises
+ * @param[in] handle          this _must_ be a valid (non-released) handle of an OpenCL context.
+ * @param[in] owning          if true, the created object will own @p handle, and will
+ *                            have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will be a non-owning reference
+ *                            for more convenient use than the raw handle, but which does
+ *                            nothing on destruction; and it will assume the handle remains
+ *                            valid throughout its lifetime.
+ *
+ */
 context_t wrap(
     platform::handle_t                    platform_handle,
     optional<dynarray<device::handle_t>>  device_handles,

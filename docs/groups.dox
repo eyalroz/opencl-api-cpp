@@ -36,6 +36,22 @@
  * of the `wrap()` function in the appropriate namespace, e.g.: `queue::wrap()`,
  * `context::wrap()`, `kernel::wrap()`. If we only have the handle - we can use a `from_handle()`
  * function (see {@ref nci_from_handle}).
+ *
+ * To emphasize: the `wrap()` functions _never_ do any work other than calling the
+ * wrapper class constructor, which itself does no work other than populate the
+ * wrapper object fields.
+ *
+ * In typical use of OpenCL using this library, the `wrap()` functions should not see
+ * any use, as we would use wrapper objects from the get-go, and operations
+ * on them would result in other wrapper objects rather than raw handles. A `wrap()` is
+ * necessary in code which itself makes OpenCL calls directly; and for interoperability
+ * with other libraries which yield raw OpenCL types.
+ *
+ * @note It is the caller's responsibility ensure all fields passed to a `wrap()` function
+ * actually correspond to the entity being wrapped, and that the handle passed is
+ * appropriate for that wrapping (as different kinds of handles sometimes share the same
+ * type, e.g. user events and queue events, source 'program's and 'programs' with binaries
+ * etc.)
  */
 
 /**

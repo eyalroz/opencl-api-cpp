@@ -29,6 +29,23 @@ compilation_t compile_(
 
 namespace compilation {
 
+/**
+ * Wrap the constituent fields of a @ref program::compilation_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle of the context in which we've compiled, and whose facilities we've
+ *                            used to compile.
+ * @param[in] context_handle  of the context in which the program exists, and for whose devices
+ *                            we've compiled
+ * @param[in] program_handle  of the program we've compiled
+ * @param[in] succeeded       true if the compilation succeeded, false if it failed
+ * @param[in] owning          if true, the created object will own @p program_handle, and
+ *                            will have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will only reference the program
+ *                            (via its handle), assume @p program_handle remains  valid
+ *                            throughout its lifetime, and do nothing with it on destruction.
+ */
 compilation_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,

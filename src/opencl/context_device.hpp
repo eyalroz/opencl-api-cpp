@@ -18,19 +18,21 @@ namespace context {
 namespace device {
 
 /**
- * Wrap a a raw OpenCL API device handle/identifier and context handle in a @ref device::buffer_t
- * object.
+ * Wrap the constituent fields of a @ref context::device_t object, with an actual such object.
  *
  * @ingroup nci_wrap
  *
- * @param[in] platform_handle The OpenCL platform on which the context and the buffer exist
- * @param[in] context_handle The OpenCL context in which the buffer was created
- * @param[in] handle handle of an OpenCL device (which, in itself, is platformm-independet
+ * @param[in] platform_handle of the OpenCL platform on which the context and the device exist
+ * @param[in] context_handle  ... of a context containing the device with handle @p handle
+ * @param[in] handle          ... of an OpenCL device (which, in itself, is not context-specific)
  *
- * @note a context-device is never owning! There is nothing to release when it goes out of
- * scope.
+ * @note As a device is not "owned", and neither is a context device, this function does not take
+ * an ownership indication parameter.
  */
-device_t wrap(platform::handle_t, context::handle_t, handle_t) noexcept;
+device_t wrap(
+    platform::handle_t platform_handle,
+    context::handle_t  context_handle,
+    handle_t           handle) noexcept;
 
 } // namespace device
 

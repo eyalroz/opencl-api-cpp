@@ -20,6 +20,21 @@ namespace link {
 
 namespace detail {
 
+/**
+ * Wrap the constituent fields of a @ref program::link_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle in which the link was performed
+ * @param[in] context_handle  of the linked objects, the link result, and containing the
+ * @param[in] program_handle  ... of the link result
+ * @param[in] succeeded       true if the link succeeded, false if it failed
+ * @param[in] owning          if true, the created object will own @p program_handle, and
+ *                            will have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will only reference the program
+ *                            (via its handle), assume @p program_handle remains  valid
+ *                            throughout its lifetime, and do nothing with it on destruction.
+ */
 link_t wrap(
     platform::handle_t platform_handle,
     context::handle_t  context_handle,

@@ -33,6 +33,28 @@ array_t create(
     optional<memory_object_t>&& backing_object,
     host_and_kernel_access_t    access_spec = memory::full_access() );
 
+/**
+ * Wrap the constituent fields of a @ref image_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle The OpenCL platform on which the context and the buffer exist
+ * @param[in] context_handle  The OpenCL context in which the buffer was created
+ * @param[in] handle          a valid handle of an OpenCL image object (not any other memory
+ *                            object)
+ * @param[in] num_images      number of elements in the image array, each of which being its
+ *                            own image.
+ * @param[in] constituent_image_spec
+ *                            specification of the structure and kind of each of the images in
+ *                            the array: dimensionality, geometry, channels, etc; see @ref
+ *                            image::spec_t for details.
+ * @param[in] owning          if true, the created object will own @p handle, and will
+ *                            have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will be a non-owning reference
+ *                            for more convenient use than the raw handle, but which does
+ *                            nothing on destruction; and it will assume the handle remains
+ *                            valid throughout its lifetime.
+ */
 array_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,

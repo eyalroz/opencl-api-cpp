@@ -15,6 +15,17 @@ namespace device {
 
 class capabilities_t;
 
+/**
+ * Wrap the constituent fields of a @ref device_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle ... of the OpenCL platform on which the device exists
+ * @param[in] handle          ... of the OpenCL device to wrap
+ *
+ * @note As a device is not "owned", this function does not take an ownership
+ * indication parameter.
+ */
 device_t wrap(platform::handle_t platform_handle, handle_t handle) noexcept;
 device_t from_handle(handle_t handle);
 

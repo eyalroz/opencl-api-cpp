@@ -18,6 +18,29 @@ namespace program {
 
 namespace source {
 
+/**
+ * Wrap the constituent fields of a @ref program::source_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle of the OpenCL platform in which the sources will eventually be
+ *                            compiled
+ * @param[in] context_handle  of the context in which, and for whose devices, the sources will
+ *                            eventually be compiled
+ * @param[in] program_handle  of the 'program' containing the sources
+ * @param[in] names           names for each of the source code text items (e.g. filenames
+ *                            if they originate in files)
+ * @param[in] source_texts    actual source code of each of the source items
+ * @param[in] owning          if true, the created object will own @p program_handle, and
+ *                            will have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will only reference the program
+ *                            (via its handle), assume @p program_handle remains  valid
+ *                            throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @note It is possible to call this even when the source names are unknown,
+ * and/or the sources are unknown - as long as the program handle had been
+ * created by the appropriate OpenCL API call.
+ */
 source_t wrap(
     platform::handle_t               platform_handle,
     context::handle_t                context_handle,

@@ -26,10 +26,29 @@ context::handle_t get_context_handle(handle_t handle);
 template <typename Program>
 Program upcast(program_t const& program) = delete; // but there are specializations...
 
-// Avoid using this, as much as possible. It is more convenient for the user to have
-// an instance of one of the child classes of program_t, indication what kind of
-// program components the "program" actually holds, and exposing relevant methods. This
-// exists for internal use (and since friend functions must be declared
+/**
+ * Wrap the constituent fields of a @ref opencl::program_t object, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle  handle of the OpenCL platform on which the program is defined
+ * @param[in] context_handle   handle of the context in which the program is defined,
+ *                             containing the devices to be targeted by binaries originating
+ *                             in this program or its derivatives may be used.
+ * @param[in] handle           of the program to be wrappeds
+ * @param[in] owning           if true, the created object will own @p handle, and will
+ *                             have the OpenCL driver release the it on destruction;
+ *                             if false, the created object will be a non-owning reference
+ *                             for more convenient use than the raw handle, but which does
+ *                             nothing on destruction; and it will assume the handle remains
+ *                             valid throughout its lifetime.
+ *
+ * @note Avoid using this, as much as possible. It is more convenient for the user to have
+ * an instance of one of the child classes of @ref program_t, indicating what kind of
+ * program components the "program" actually holds (sources, objects, linked binaries etc.),
+ * and exposing relevant methods. This function exists mostly for internal use.
+ */
+
 program_t wrap(
     platform::handle_t  platform_handle,
     context::handle_t   context_handle,

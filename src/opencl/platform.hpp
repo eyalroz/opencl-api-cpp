@@ -37,6 +37,18 @@ size_t count();
  */
 platform_t default_();
 platform_t get(index_t index);
+
+/**
+ * Wrap a platform handle with a @ref platform_t object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] handle  An OpenCL platform handle, a.k.a. as a "platform ID"
+ * @param[in] index   The 0-based index of the platform among all existing OpenCL platforms
+ *
+ * @note As a platform cannot be "owned", this function does not take an ownership
+ * indication parameter.
+ */
 platform_t wrap(handle_t handle, optional<index_t> index = {}) noexcept;
 
 } // namespace platform

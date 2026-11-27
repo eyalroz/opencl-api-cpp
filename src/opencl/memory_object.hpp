@@ -21,6 +21,21 @@ bool is_buffer(object_t const&);
 bool is_image(object_t const&);
 bool is_image_array(object_t const&);
 
+/**
+ * Wrap the constituent fields of a @ref memory::object_t, with an actual such object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] platform_handle The OpenCL platform on which the context and the memory object exist
+ * @param[in] context_handle  The OpenCL context in which the memory object was created
+ * @param[in] handle          handle of an OpenCL memory object
+ * @param[in] owning          if true, the created object will own @p handle, and will
+ *                            have the OpenCL driver release the it on destruction;
+ *                            if false, the created object will be a non-owning reference
+ *                            for more convenient use than the raw handle, but which does
+ *                            nothing on destruction; and it will assume the handle remains
+ *                            valid throughout its lifetime.
+ */
 object_t wrap(
     platform::handle_t platform_handle,
     context::handle_t  context_handle,

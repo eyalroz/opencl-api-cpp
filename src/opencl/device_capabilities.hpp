@@ -14,6 +14,13 @@ namespace device {
 
 namespace capabilities {
 
+/**
+ * Wrap the handles of a device in an @ref device::capabilities_t convenience object.
+ *
+ * @ingroup nci_wrap
+ *
+ * @param[in] device_handle of the OpenCL device to be wrapped
+ */
 capabilities_t wrap(handle_t device_handle) noexcept;
 
 } // namespace capabilities
