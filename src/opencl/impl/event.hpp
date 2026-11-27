@@ -74,13 +74,13 @@ inline event_t wrap(
 }
 
 // TODO: What about properties? :-(
-inline event_t from_handle(opencl::event::handle_t handle)
+inline event_t from_handle(opencl::event::handle_t handle, bool owning)
 {
     auto context_handle = opencl::event::detail::get_context_handle(handle);
     auto platform_handle = context::detail::get_platform_handle(context_handle);
     auto queue_handle = detail::get_queue_handle(handle);
     auto device_handle = queue::detail::get_device_handle(queue_handle);
-    return wrap(platform_handle, context_handle, device_handle, queue_handle, handle, is_owning);
+    return wrap(platform_handle, context_handle, device_handle, queue_handle, handle, owning);
 }
 
 } // namespace event
