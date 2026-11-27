@@ -49,6 +49,22 @@ source_t wrap(
     optional<dynarray<string_view>>  source_texts,
     bool                             owning) NOEXCEPT_IF_NDEBUG;
 
+/**
+ * Obtain a fully-usable wrapped sources object, from just
+ * the raw OpenCL 'program' handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @return a sources object with its extra information fields resolved (albeit
+ * to the minimum extent necessary for object construction; some information
+ * is resolved lazily, if at all.)
+ */
 source_t from_handle(handle_t handle, bool owning = false);
 
 } // namespace source

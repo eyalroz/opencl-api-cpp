@@ -21,6 +21,21 @@ void wait_for(EventContainer const& events);
 
 namespace event {
 
+/**
+ * Obtain a proper event object from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @note The resulting object is not a queue event; for that, use @ref queue::event::from_handle
+ *
+ * @return an event object with its extra information fields resolved.
+ */
 event_t from_handle(handle_t handle);
 user_event_t create();
 
@@ -71,6 +86,22 @@ event_t wrap(
     opencl::event::handle_t   handle,
     bool                      owning) noexcept;
 
+/**
+ * Obtain a fully-usable queue event from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @note There is also @ref opencl::event::from_handle - which yields an instance of
+ * the base class, unaware of the queue association.
+ *
+ * @return a queue event object with its extra information fields resolved
+ */
 event_t from_handle(handle_t handle, bool owning = false);
 
 namespace detail {

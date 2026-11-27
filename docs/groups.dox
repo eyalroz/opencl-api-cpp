@@ -65,6 +65,10 @@
  * and only have the handle, yet still want to construct an instance of the wrapper class -
  * we use the `from_handle()` named constructor idiom in the appropriate namespace, e.g.:
  * `queue::from_handle()`, `context::from_handle()`, `kernel::from_handle()`.
+ *
+ * @note It is the caller's responsibility ensure the handle passed to a `from_handle()`
+ * is valid and has not been destroyed, and additionally, that the handle actually
+ * corresponds to the same entity as the class returned by the `from_handle()` function.
  */
 
 /// @}

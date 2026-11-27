@@ -53,6 +53,20 @@ compilation_t wrap(
     bool                succeeded,
     bool                owning) noexcept;
 
+/**
+ * Obtain a fully-usable compilation result object, from just
+ * the raw Opencl 'program' handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @return a compilation result object with its extra information fields resolved.
+ */
 compilation_t from_handle(handle_t handle, bool owning = false);
 
 } // namespace compilation

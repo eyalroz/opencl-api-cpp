@@ -43,7 +43,19 @@ buffer_t wrap(
     memory::handle_t   handle,
     bool               owning) noexcept;
 
-/// @ingroup nci_from_handle
+/**
+ * Obtain a fully-usable buffer object from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @return a buffer object with its extra information fields resolved.
+ */
 buffer_t from_handle(handle_t handle, bool owning = false);
 
 /**

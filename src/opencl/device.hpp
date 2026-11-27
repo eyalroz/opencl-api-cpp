@@ -27,6 +27,15 @@ class capabilities_t;
  * indication parameter.
  */
 device_t wrap(platform::handle_t platform_handle, handle_t handle) noexcept;
+
+
+/**
+ * Obtain a fully-usable device object from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @return a device object with its extra information fields resolved.
+ */
 device_t from_handle(handle_t handle);
 
 synchronized_timestamps_t get_synchronized_time_with(device_t const& device);

@@ -55,6 +55,23 @@ program_t wrap(
     program::handle_t   handle,
     bool                owning) noexcept;
 
+/**
+ * Obtain a proper OpenCL 'program' object from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @return an OpenCL program object with its extra information fields resolved. The program may,
+ * in fact, fit one or more of the child classes of @ref program_t, e.g. it may have source,
+ * compiled objects, linked binaries etc. - but the returned value is an instance of the base
+ * -class; you would need to upcast to one of the child class to make use of this more specific
+ * information - e.g. using the @ref upcast function.
+ */
 program_t from_handle(handle_t handle, bool owning = false);
 
 with_kernels_t wrap_with_kernels(

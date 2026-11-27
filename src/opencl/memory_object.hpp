@@ -42,6 +42,23 @@ object_t wrap(
     memory::handle_t   handle,
     bool               owning) noexcept;
 
+/**
+ * Obtain a proper OpenCL memory object from its raw OpenCL handle and no other information.
+ *
+ * @ingroup nci_from_handle
+ *
+ * @param owning if true, the created object will own @p handle, and
+ *               will have the OpenCL driver release the it on destruction;
+ *               if false, the created object will only reference the program
+ *               (via its handle), assume @p handle remains valid
+ *               throughout its lifetime, and do nothing with it on destruction.
+ *
+ * @return an OpenCL memory object with its extra information fields resolved. The object may,
+ * in fact, be of a particular kind which has its own class in this library, e.g. a pipe,
+ * a buffer etc. - but the returned value is an instance of the base-class; you would need
+ * to upcast to one of the child class to make use of this more specific information - e.g.
+ * using the @ref upcast function.
+ */
 object_t from_handle(handle_t handle, bool owning = false);
 
 /// A common base class for OpenCL buffers, images and pipes - all of involve some
